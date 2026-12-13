@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: nflverse
+    description: Raw nflverse data, 1999 to now, loaded by ingestion/01_ingest_nflverse.
+    database: dbw_seahawks_pipeline
+    schema: bronze
+    tables:
+      - name: player_stats
+        identifier: nflverse_player_stats
+      - name: team_stats
+        identifier: nflverse_team_stats
+      - name: schedules
+        identifier: nflverse_schedules
+      - name: players
+        identifier: nflverse_players

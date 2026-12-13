@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: pfr
+    description: Pro-Football-Reference Seahawks season pages, 1976 to 1998, parsed by ingestion/02_parse_pfr.
+    database: dbw_seahawks_pipeline
+    schema: bronze
+    tables:
+      - name: passing
+        identifier: pfr_passing
+      - name: rushing_and_receiving
+        identifier: pfr_rushing_and_receiving
+      - name: defense
+        identifier: pfr_defense
+      - name: kicking
+        identifier: pfr_kicking
+      - name: punting
+        identifier: pfr_punting
+      - name: returns
+        identifier: pfr_returns
+      - name: games
+        identifier: pfr_games
+      - name: coaches
+        identifier: pfr_coaches
