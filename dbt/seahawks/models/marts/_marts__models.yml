@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_players
+    description: One row per Seahawks player with stats, 1976 to now.
+    columns:
+      - name: player_key
+        data_tests: [unique, not_null]
+      - name: first_season
+        data_tests: [not_null]
+
+  - name: fct_player_seasons
+    description: One row per Seahawks player per regular season, with rate stats calculated the same way for both eras.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [player_key, season]
+    columns:
+      - name: player_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_players')
+                field: player_key
+
+  - name: agg_player_careers
+    description: Career Seahawks regular-season totals per player.
+    columns:
+      - name: player_key
+        data_tests: [unique, not_null]
+
+  - name: agg_franchise_leaders
+    description: All-time Seahawks top 25 in each major stat, one row per stat per player.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [stat_name, player_key]
