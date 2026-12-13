@@ -2,7 +2,8 @@ version: 2
 
 models:
   - name: stg_nflverse__player_games
-    description: Player stats per game for both teams in Seahawks games, 1999 to now. Excludes 35 rows with no player_id, name, or position (team-credited stats).
+    description: Player stats per game for both teams in Seahawks games, 1999 to now. Excludes 35 rows with no player_id, name, or position (checked and found
+      to contain no passing yards, rushing yards, or fumbles.). 
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
