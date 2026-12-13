@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_pfr__passing
+    description: Seahawks passing stats per player per season, 1976-1998.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [pfr_player_id, season]
+    columns:
+      - name: pfr_player_id
+        data_tests: [not_null]
+      - name: season
+        data_tests: [not_null]
+
+  - name: stg_pfr__rushing_and_receiving
+    description: Seahawks rushing and receiving stats per player per season, 1976-1998.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [pfr_player_id, season]
+    columns:
+      - name: pfr_player_id
+        data_tests: [not_null]
+
+  - name: stg_pfr__defense
+    description: Seahawks defensive stats per player per season, 1976-1998.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [pfr_player_id, season]
+    columns:
+      - name: pfr_player_id
+        data_tests: [not_null]
+
+  - name: stg_pfr__kicking
+    description: Seahawks kicking stats per player per season, 1976-1998.
+    columns:
+      - name: pfr_player_id
+        data_tests: [not_null]
+
+  - name: stg_pfr__punting
+    description: Seahawks punting stats per player per season, 1976-1998.
+    columns:
+      - name: pfr_player_id
+        data_tests: [not_null]
+
+  - name: stg_pfr__returns
+    description: Seahawks kick and punt return stats per player per season, 1976-1998.
+    columns:
+      - name: pfr_player_id
+        data_tests: [not_null]
+
+  - name: stg_pfr__games
+    description: Seahawks game results, 1976-1998, one row per game.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [season, week_label]
+    columns:
+      - name: result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['W', 'L', 'T']
+      - name: home_away
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['home', 'away', 'neutral']
+
+  - name: stg_pfr__coaches
+    description: Seahawks head coach and coordinators by season, 1976-1998.
+    columns:
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['head_coach', 'offensive_coordinator', 'defensive_coordinator']
+      - name: coach_name
+        data_tests: [not_null]
