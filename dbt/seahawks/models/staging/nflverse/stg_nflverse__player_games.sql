@@ -45,8 +45,8 @@ cleaned AS (
     FROM
         source
     WHERE
-        team = 'SEA'
-        OR opponent_team = 'SEA'
+        (team = 'SEA' OR opponent_team = 'SEA')
+        AND player_id IS NOT NULL
 )
 SELECT
     *
