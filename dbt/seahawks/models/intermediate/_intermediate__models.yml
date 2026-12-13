@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_player_id_map
+    description: One row per Seahawks player across both eras, linking PFR and nflverse IDs.
+    columns:
+      - name: player_key
+        data_tests: [unique, not_null]
+
+  - name: int_player_seasons_unioned
+    description: >
+      One row per Seahawks player per regular season, 1976 to now.
+      PFR season totals for 1976-1998 stacked with nflverse game stats rolled up for 1999 on.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [player_key, season]
+    columns:
+      - name: player_key
+        data_tests: [not_null]
