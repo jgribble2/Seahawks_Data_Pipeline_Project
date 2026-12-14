@@ -1,11 +1,19 @@
 WITH pfr_keys AS (
-    SELECT pfr_player_id, season FROM {{ ref('stg_pfr__passing') }}
-    UNION
-    SELECT pfr_player_id, season FROM {{ ref('stg_pfr__rushing_and_receiving') }}
-    UNION
-    SELECT pfr_player_id, season FROM {{ ref('stg_pfr__defense') }}
-    UNION
-    SELECT pfr_player_id, season FROM {{ ref('stg_pfr__kicking') }}
+    SELECT
+        pfr_player_id,
+        season
+    FROM (
+        SELECT pfr_player_id, season FROM {{ ref('stg_pfr__passing') }}
+        UNION
+        SELECT pfr_player_id, season FROM {{ ref('stg_pfr__rushing_and_receiving') }}
+        UNION
+        SELECT pfr_player_id, season FROM {{ ref('stg_pfr__defense') }}
+        UNION
+        SELECT pfr_player_id, season FROM {{ ref('stg_pfr__kicking') }}
+    )
+    WHERE
+        SEASON <= 1998
+
 ),
 pfr_seasons AS (
     SELECT

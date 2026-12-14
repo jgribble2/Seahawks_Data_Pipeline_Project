@@ -22,7 +22,9 @@ SELECT
     sum(f.def_tackles_solo) AS def_tackles_solo,
     sum(f.def_fumbles_forced) AS def_fumbles_forced,
     sum(f.fg_made) AS fg_made,
-    sum(f.fg_att) AS fg_att
+    sum(f.fg_att) AS fg_att,
+    sum(CASE WHEN f.is_pro_bowl THEN 1 ELSE 0 END) AS pro_bowls,
+    sum(CASE WHEN f.is_all_pro THEN 1 ELSE 0 END) AS all_pros
 FROM
     {{ ref('dim_players') }} d
     INNER JOIN {{ ref('fct_player_seasons') }} f
