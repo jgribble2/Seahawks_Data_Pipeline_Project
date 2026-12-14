@@ -14,7 +14,9 @@ WITH careers AS (
         cast(receiving_tds AS DOUBLE) AS receiving_tds,
         cast(def_sacks AS DOUBLE) AS def_sacks,
         cast(def_interceptions AS DOUBLE) AS def_interceptions,
-        cast(fg_made AS DOUBLE) AS fg_made
+        cast(fg_made AS DOUBLE) AS fg_made,
+        cast(pro_bowls AS DOUBLE) AS pro_bowls,
+        cast(all_pros AS DOUBLE) AS all_pros
     FROM
         {{ ref('agg_player_careers') }}
 ),
@@ -34,7 +36,9 @@ unpivoted AS (
                 receiving_tds,
                 def_sacks,
                 def_interceptions,
-                fg_made
+                fg_made,
+                pro_bowls,
+                all_pros
             )
         )
 ),

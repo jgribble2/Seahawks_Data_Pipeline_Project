@@ -32,6 +32,11 @@ SELECT
     s.fg_att,
     round(try_divide(s.fg_made, s.fg_att) * 100, 1) AS fg_pct,
     s.pat_made,
-    s.pat_att
+    s.pat_att,
+    aw.awards,
+    coalesce(aw.is_pro_bowl, FALSE) AS is_pro_bowl,
+    coalesce(aw.is_all_pro, FALSE) AS is_all_pro
 FROM
     {{ ref('int_player_seasons_unioned') }} s
+LEFT JOIN {{ ref('int_player_season_awards') }} aw
+    ON s.player_key = aw.player_key AND s.season = aw.season
