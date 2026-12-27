@@ -91,4 +91,4 @@ cleaned AS (
 SELECT
     *
 FROM
-    cleaned
+    cleaned;
